@@ -14,7 +14,7 @@ export default function App() {
   const [altura, setAltura] = useState<string>("");
   const [imc, setImc] = useState<number>(-1);
 
-  const calcularImc = () => {
+  function calcularImc() {
     if (!REGEX_NUMERO.test(peso)) {
       Alert.alert("Dato incorrecto", "El peso debe ser un número positivo con hasta 2 decimales")
     } else if (!REGEX_NUMERO.test(altura)) {
@@ -53,19 +53,16 @@ export default function App() {
         <Boton texto='Calcular IMC' onPress={calcularImc}/>
       </View>
 
-      {imc !== -1 && <Pressable style={styles.overlay} />}
+      {imc !== -1 && <Pressable style={styles.overlay} onPress={() => setImc(-1)} />}
 
-        <Modal
-        visible={imc !== -1}
-        transparent={true}
-        animationType="slide"
-        onRequestClose={() => setImc(-1)}
-      >
-        <Pressable style={{ flex: 1 }} onPress={() => setImc(-1)} />
-        <View style={styles.pestaña}>
-          {imc !== -1 && <Resultado imc={imc} />}
-        </View>
-      </Modal>
+      {imc !== -1 && (
+        <Modal animationType={"slide"} transparent={true} onRequestClose={() => setImc(-1)}>
+          <Pressable style={{ flex: 1 }} onPress={() => setImc(-1)} />
+          <View style={styles.pestaña}>
+            <Resultado imc={imc} />
+          </View>
+        </Modal>
+      )}
     </View>
   )
 }
